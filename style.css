@@ -1,8 +1,3 @@
-/* =========================
-   Sistema visual institucional
-   inspirado em grelhas museológicas/editoriais
-   ========================= */
-
 :root {
   --bg: #f5f1e8;
   --bg-soft: #fbf8f1;
@@ -13,46 +8,88 @@
   --line-dark: #1f1f1f;
   --accent: #7a2e22;
 
+  --white: #fff;
+  --gray-50: #f9fafb;
+  --gray-700: #374151;
+  --card-text: #111827;
+  --card-copy: #4b5563;
+
+  --coral: #e76f51;
+  --teal: #2a9d8f;
+  --yellow: #f4a261;
+  --blue: #457b9d;
+  --purple: #7b61ff;
+  --green: #6a994e;
+  --red: #bc4749;
+
+  --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --shadow-card-hover: 0 20px 45px rgba(15, 23, 42, 0.14);
+
   --max-width: 1240px;
   --content-width: 760px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 }
 
-
-/* =========================
-   Reset
-   ========================= */
-
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
 }
 
 body {
-  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  font-family: var(--font-sans);
   font-size: 16px;
+  line-height: 1.65;
+}
+
+ul,
+ol {
+  padding-left: 1.15rem;
 }
 
 img {
+  display: block;
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
-/* =========================
-   Links
-   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Links */
 
 a {
   color: inherit;
@@ -66,10 +103,12 @@ a:focus {
   color: var(--accent);
 }
 
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
 
-/* =========================
-   Cabeçalho
-   ========================= */
+/* Cabeçalho */
 
 .site-header {
   position: sticky;
@@ -80,15 +119,14 @@ a:focus {
 }
 
 .header-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  min-height: 86px;
-  padding: 0 32px;
-
   display: grid;
   grid-template-columns: minmax(220px, 1fr) auto;
   align-items: stretch;
   gap: 32px;
+  max-width: var(--max-width);
+  min-height: 86px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 
 .site-title,
@@ -96,12 +134,11 @@ a:focus {
 .header-inner h2 {
   display: flex;
   align-items: center;
-
+  color: var(--text);
   font-size: 1rem;
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--text);
 }
 
 .site-title a,
@@ -121,17 +158,15 @@ a:focus {
 .site-nav a {
   display: flex;
   align-items: center;
-
   padding: 0 18px;
-  border-bottom: 0;
   border-right: 1px solid var(--line);
-
+  border-bottom: 0;
+  color: var(--text);
   font-size: 0.76rem;
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text);
 }
 
 .site-nav a:first-child {
@@ -146,10 +181,7 @@ a:focus {
   color: var(--bg);
 }
 
-
-/* =========================
-   Estrutura principal
-   ========================= */
+/* Estrutura principal */
 
 .page {
   max-width: var(--max-width);
@@ -157,18 +189,12 @@ a:focus {
   padding: 72px 32px 96px;
 }
 
-/*
-  Cada secção passa a funcionar como uma grelha:
-  título à esquerda, conteúdo à direita.
-*/
-
 .content-section {
   display: grid;
   grid-template-columns: 260px minmax(0, var(--content-width));
-  gap: 48px;
-
+  column-gap: 72px;
+  row-gap: 48px;
   padding: 34px 0 42px;
-  border-top: 0;
 }
 
 .content-section:last-child {
@@ -177,10 +203,8 @@ a:focus {
 
 .content-section h1 {
   grid-column: 1 / -1;
-
   max-width: 960px;
   margin-bottom: 16px;
-
   font-family: var(--font-serif);
   font-size: clamp(2.6rem, 7vw, 6.4rem);
   line-height: 0.95;
@@ -190,15 +214,15 @@ a:focus {
 
 .content-section h2 {
   grid-column: 1;
-
+  margin-bottom: 28px;
+  padding-top: 4px;
+  padding-bottom: 28px;
+  color: var(--text);
   font-size: 0.78rem;
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-
-  color: var(--text);
-  padding-top: 4px;
 }
 
 .content-section h3,
@@ -212,7 +236,7 @@ a:focus {
 }
 
 .content-section h3 {
-  margin: 0 0 0.6rem;
+  margin-bottom: 0.6rem;
   font-size: 1.04rem;
   line-height: 1.35;
   font-weight: 650;
@@ -221,20 +245,21 @@ a:focus {
 .content-section p {
   max-width: var(--content-width);
   margin-bottom: 1rem;
-  font-size: 1rem;
   color: var(--text);
+  font-size: 1rem;
+  text-align: left;
 }
 
 .content-section ul,
 .content-section ol {
   max-width: var(--content-width);
-  padding-left: 1.15rem;
   margin-bottom: 1rem;
 }
 
 .content-section li {
   margin-bottom: 0.55rem;
   padding-left: 0.15rem;
+  text-align: left;
 }
 
 .content-section strong {
@@ -245,15 +270,7 @@ a:focus {
   font-style: italic;
 }
 
-.content-section p,
-.content-section li {
-  text-align: left;
-}
-
-
-/* =========================
-   Primeira secção / apresentação
-   ========================= */
+/* Primeira secção / apresentação */
 
 .content-section:first-child {
   min-height: 52vh;
@@ -273,21 +290,21 @@ a:focus {
 .profile-image {
   max-width: 360px;
   margin: 8px 0 20px;
+  padding: 10px;
   border: 1px solid var(--line-dark);
   background: var(--paper);
-  padding: 10px;
 }
 
-
-/* =========================
-   Blocos e entradas académicas
-   ========================= */
+/* Blocos e entradas académicas */
 
 .card-list {
   grid-column: 2;
   display: grid;
   gap: 0;
+  margin: 0;
+  padding-left: 0;
   border-top: 1px solid var(--line);
+  list-style: none;
 }
 
 .card {
@@ -308,18 +325,14 @@ a:focus {
 .blog-meta {
   display: block;
   margin-bottom: 0.45rem;
-
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.35;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
-
-/* =========================
-   Blog
-   ========================= */
+/* Blog */
 
 .blog-list {
   max-width: var(--max-width);
@@ -331,9 +344,7 @@ a:focus {
   display: grid;
   grid-template-columns: 260px minmax(0, var(--content-width));
   gap: 48px;
-
   padding: 28px 0 34px;
-  border-top: 0;
 }
 
 .blog-post:last-child {
@@ -342,12 +353,11 @@ a:focus {
 
 .blog-title {
   grid-column: 2;
-
+  margin-bottom: 0.35rem;
   font-size: 1.25rem;
   line-height: 1.3;
   font-weight: 650;
   letter-spacing: -0.02em;
-  margin-bottom: 0.35rem;
 }
 
 .blog-title a {
@@ -371,10 +381,7 @@ a:focus {
   color: var(--text);
 }
 
-
-/* =========================
-   Imagens
-   ========================= */
+/* Imagens */
 
 .society-entry h3 {
   margin-bottom: 0.6rem;
@@ -384,15 +391,12 @@ a:focus {
   width: 100%;
   max-width: var(--content-width);
   margin-top: 18px;
+  padding: 10px;
   border: 1px solid var(--line-dark);
   background: var(--paper);
-  padding: 10px;
 }
 
-
-/* =========================
-   Skills
-   ========================= */
+/* Skills */
 
 .skills-grid {
   display: grid;
@@ -415,12 +419,11 @@ a:focus {
 
 .skills-column ul {
   margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
 }
 
-
-/* =========================
-   Página criativa
-   ========================= */
+/* Página criativa */
 
 .creative-page {
   max-width: var(--max-width);
@@ -432,7 +435,6 @@ a:focus {
   display: grid;
   grid-template-columns: 260px minmax(0, 840px);
   gap: 48px;
-
   padding: 56px 0 48px;
   border-top: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
@@ -440,18 +442,16 @@ a:focus {
 
 .creative-hero .eyebrow {
   grid-column: 1;
-
+  color: var(--accent);
   font-size: 0.78rem;
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--accent);
 }
 
 .creative-hero h1 {
   grid-column: 2;
-
   font-family: var(--font-serif);
   font-size: clamp(3rem, 8vw, 7rem);
   line-height: 0.9;
@@ -461,13 +461,11 @@ a:focus {
 
 .creative-hero p {
   grid-column: 2;
-
   max-width: 640px;
   margin-top: 20px;
   font-size: 1.08rem;
   line-height: 1.6;
 }
-
 
 /* Grelha editorial de zines */
 
@@ -475,36 +473,28 @@ a:focus {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 0;
-
-  border-left: 1px solid var(--line-dark);
-  border-top: 1px solid var(--line-dark);
   margin-top: 48px;
+  border-top: 1px solid var(--line-dark);
+  border-left: 1px solid var(--line-dark);
 }
 
 .zine-card {
   grid-column: span 4;
-
   display: flex;
   flex-direction: column;
   min-height: 100%;
-
   background: var(--bg);
+  color: var(--text);
   border-right: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
-  color: var(--text);
   text-decoration: none;
-}
-
-.zine-card,
-.zine-card:hover,
-.zine-card:focus {
-  border-bottom-color: var(--line-dark);
 }
 
 .zine-card:hover,
 .zine-card:focus {
   background: var(--paper);
   color: var(--text);
+  border-bottom-color: var(--line-dark);
 }
 
 .zine-card.featured {
@@ -519,7 +509,6 @@ a:focus {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-
   border-bottom: 1px solid var(--line-dark);
   filter: grayscale(8%);
 }
@@ -534,7 +523,6 @@ a:focus {
 
 .zine-card h2 {
   margin-bottom: 0.45rem;
-
   font-size: 1rem;
   line-height: 1.25;
   font-weight: 650;
@@ -542,18 +530,16 @@ a:focus {
 }
 
 .zine-card p {
+  color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.45;
-  color: var(--muted);
 }
-
 
 /* Parede de colagens */
 
 .collage-wall {
   columns: 3 260px;
   column-gap: 0;
-
   margin-top: 48px;
   border-top: 1px solid var(--line-dark);
   border-left: 1px solid var(--line-dark);
@@ -562,10 +548,9 @@ a:focus {
 .collage-item {
   break-inside: avoid;
   margin: 0;
-
+  background: var(--bg);
   border-right: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
-  background: var(--bg);
 }
 
 .collage-item img {
@@ -575,38 +560,136 @@ a:focus {
 
 .collage-caption {
   padding: 12px 14px;
-
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.35;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
-
-/* =========================
-   Rodapé
-   ========================= */
+/* Rodapé */
 
 .site-footer {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 24px 32px 32px;
-
   border-top: 1px solid var(--line-dark);
-
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.4;
   letter-spacing: 0.04em;
+  text-align: left;
   text-transform: uppercase;
-  color: var(--muted);
+}
+
+/* Cards: Research interests and Methodological repertoires */
+
+.cards-grid {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.research-card {
+  position: relative;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  padding: 32px 26px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--gray-50) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.research-card:hover,
+.research-card:focus-within {
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-6px);
+}
+
+.research-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+}
+
+.coral-line::before {
+  background: var(--coral);
+}
+
+.teal-line::before {
+  background: var(--teal);
+}
+
+.yellow-line::before {
+  background: var(--yellow);
+}
+
+.blue-line::before {
+  background: var(--blue);
+}
+
+.purple-line::before {
+  background: var(--purple);
+}
+
+.green-line::before {
+  background: var(--green);
+}
+
+.red-line::before {
+  background: var(--red);
+}
+
+.card-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--gray-700);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.research-card h3,
+.research-card p {
+  grid-column: auto;
+}
+
+.research-card h3 {
+  margin: 0 0 12px;
+  color: var(--card-text);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.research-card p {
+  margin: 0;
+  color: var(--card-copy);
+  font-size: 0.96rem;
+  line-height: 1.6;
   text-align: left;
 }
 
-
-/* =========================
-   Responsivo
-   ========================= */
+/* Responsivo */
 
 @media (max-width: 980px) {
   .header-inner {
@@ -665,42 +748,35 @@ a:focus {
   .content-section,
   .blog-post,
   .creative-hero {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 20px;
     padding: 28px 0 34px;
   }
 
+  .content-section > *,
+  .blog-post > *,
+  .creative-hero > * {
+    grid-column: 1;
+  }
+
   .content-section h1 {
-    font-size: clamp(2.8rem, 17vw, 4.8rem);
     margin-bottom: 24px;
+    font-size: clamp(2.8rem, 17vw, 4.8rem);
   }
 
   .content-section h2,
   .creative-hero .eyebrow {
-    margin-bottom: 20px;
-  }
-
-  .content-section h3,
-  .content-section p,
-  .content-section ul,
-  .content-section ol,
-  .content-section figure,
-  .content-section .skills-grid,
-  .content-section .profile-image {
-    grid-column: auto;
-  }
-
-  .blog-meta {
-    margin-bottom: 12px;
-  }
-
-  .blog-title,
-  .blog-excerpt {
-    grid-column: auto;
+    margin-bottom: 32px;
   }
 
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .blog-meta {
+    margin-bottom: 12px;
   }
 
   .creative-hero h1 {
@@ -718,146 +794,15 @@ a:focus {
   .zine-card,
   .zine-card.featured,
   .zine-card.small {
-    grid-column: auto;
+    grid-column: 1;
   }
 
   .collage-wall {
     columns: 1;
   }
-}
 
-/* =========================
-   Cards: Research interests
-   e Methodological repertoires
-   ========================= */
-
-.cards-grid {
-  grid-column: 2;
-
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 24px;
-}
-
-.research-card {
-  position: relative;
-
-  height: 100%;
-  min-height: 220px;
-
-  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
-  padding: 32px 26px;
-
-  border-radius: 24px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
-
-  overflow: hidden;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.research-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
-  border-color: rgba(15, 23, 42, 0.14);
-}
-
-.research-card::before {
-  content: "";
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 7px;
-}
-
-.coral-line::before {
-  background: #e76f51;
-}
-
-.teal-line::before {
-  background: #2a9d8f;
-}
-
-.yellow-line::before {
-  background: #f4a261;
-}
-
-.blue-line::before {
-  background: #457b9d;
-}
-
-.purple-line::before {
-  background: #7b61ff;
-}
-
-.green-line::before {
-  background: #6a994e;
-}
-
-.red-line::before {
-  background: #bc4749;
-}
-
-.card-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 46px;
-  height: 46px;
-  margin-bottom: 18px;
-
-  border-radius: 50%;
-
-  background: #f3f4f6;
-  color: #374151;
-
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-
-.research-card h3 {
-  margin: 0 0 12px;
-
-  font-size: 1.18rem;
-  line-height: 1.25;
-  font-weight: 700;
-
-  color: #111827;
-}
-
-.research-card p {
-  margin: 0;
-
-  color: #4b5563;
-  line-height: 1.6;
-  font-size: 0.96rem;
-
-  text-align: left;
-}
-
-/* Para garantir que estas cards não são afetadas por estilos antigos */
-.research-card h3,
-.research-card p {
-  grid-column: auto;
-}
-
-/* Responsivo */
-@media (max-width: 720px) {
   .cards-grid {
-    grid-column: auto;
+    grid-column: 1;
     grid-template-columns: 1fr;
     gap: 18px;
   }
@@ -872,31 +817,7 @@ a:focus {
     font-size: 1.08rem;
   }
 
-    .research-card p {
+  .research-card p {
     font-size: 0.95rem;
   }
-}
-
- /* Remove bullets before paragraph and section text */
-.content-section ul,
-.content-section ol,
-.card-list,
-.skills-column ul {
-  list-style: none;
-  padding-left: 0;
-}
-.content-section h2 {
-  margin-bottom: 28px;
-}
-.content-section h2 {
-  padding-bottom: 28px;
-}
-@media (max-width: 720px) {
-  .content-section h2 {
-    margin-bottom: 32px;
-  }
-}
-
-.content-section {
-  column-gap: 72px;
 }
