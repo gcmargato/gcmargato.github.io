@@ -168,7 +168,7 @@ a:focus {
   gap: 48px;
 
   padding: 34px 0 42px;
-  border-top: 0(--line-dark);
+  border-top: 0;
 }
 
 .content-section:last-child {
