@@ -333,7 +333,7 @@ a:focus {
   gap: 48px;
 
   padding: 28px 0 34px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 0;
 }
 
 .blog-post:last-child {
