@@ -872,6 +872,15 @@ a:focus {
     font-size: 1.08rem;
   }
 
+   /* Remove bullets before paragraph and section text */
+.content-section ul,
+.content-section ol,
+.card-list,
+.skills-column ul {
+  list-style: none;
+  padding-left: 0;
+}
+
   .research-card p {
     font-size: 0.95rem;
   }
