@@ -897,3 +897,6 @@ a:focus {
   }
 }
 
+.content-section {
+  column-gap: 72px;
+}
